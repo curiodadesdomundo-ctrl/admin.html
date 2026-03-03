@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section>
+<h2>Painel Administrativo</h2>
+
+<input type="password" id="senha" placeholder="Digite a senha">
+<button onclick="login()">Entrar</button>
+
+<div id="painel" style="display:none;">
+
+<h3>Projetos</h3>
+<textarea id="projetos"></textarea>
+<button onclick="salvar('projetos')">Salvar Projetos</button>
+
+<h3>Eventos</h3>
+<textarea id="eventos"></textarea>
+<button onclick="salvar('eventos')">Salvar Eventos</button>
+
+<h3>Galeria (cole código de imagem)</h3>
+<textarea id="galeria"></textarea>
+<button onclick="salvar('galeria')">Salvar Galeria</button>
+
+<h3>Produtos Loja</h3>
+<textarea id="produtos"></textarea>
+<button onclick="salvar('produtos')">Salvar Produtos</button>
+
+</div>
+
+<script>
+function login(){
+    if(document.getElementById("senha").value == "1234"){
+        document.getElementById("painel").style.display = "block";
+    } else {
+        alert("Senha incorreta");
+    }
+}
+
+function salvar(tipo){
+    let valor = document.getElementById(tipo).value;
+    localStorage.setItem(tipo, valor);
+    alert("Salvo com sucesso!");
+}
+</script>
+
+</body>
+</html>
